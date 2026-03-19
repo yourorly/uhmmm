@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 1 Year & 3 Months</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+<div id="app">
+    <section class="page active" id="sec-1">
+        <div class="content fade-in">
+            <h1>Happy 1 Year & 3 Months, My Love ❤️</h1>
+            <p>I made this for you because you mean the world to me.</p>
+            <button class="next-btn" onclick="nextPage(2)">Let's Begin →</button>
+        </div>
+    </section>
+
+    <section class="page" id="sec-2">
+        <div class="content">
+            <h2>A Little Challenge...</h2>
+            <p>Catch my heart to continue!</p>
+            <div id="game-container">
+                <div id="heart" onclick="nextPage(3)">❤️</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page" id="sec-3">
+    <div class="content">
+        <div class="envelope-wrapper" onclick="openLetter()">
+            <div class="letter-inner" id="letter-content">
+                <h3>My Lovie,</h3>
+                <p>I know I've been a bad boyfriend lately, cheated on you, and spreading false information is something I deeply regret. I'm truly sorry. While we celebrate our 1.3 years, I'm working hard to be the man you deserve. Please stay with me as I improve. <br><br>I really want to make it right and be the partner you deserve. I Love You So Much</p>
+            </div>
+        </div>
+        
+        <p class="hint">Tap the envelope to read...</p>
+        
+        <button class="next-btn hidden" id="after-letter" onclick="nextPage(4)">
+            Look at our memories →
+        </button>
+    </div>
+</section>
+
+    <section class="page" id="sec-4">
+        <div class="content">
+            <h2>15 Months of Us</h2>
+            <div class="photo-wall">
+                <div class="photo-frame"><img src="res/IMG_3675.JPG" alt="Us"></div>
+                <div class="photo-frame"><img src="res/IMG_3821.JPG" alt="Us"></div>
+                <div class="photo-frame"><img src="res/IMG_20250215_215122_043.jpg" alt="Us"></div>
+                <div class="photo-frame"><img src="res/IMG20241125145529.jpg" alt="Us"></div>
+                <div class="photo-frame"><img src="res/IMG20241127104802.jpg" alt="Us"></div>
+                <div class="photo-frame"><img src="res/IMG_20250120_191051_679.jpg" alt="Us"></div>
+                <div class="photo-frame"><img src="res/Messenger_creation_190E2DCA-7E59-49EA-B115-F4B6DD01CF98.jpeg" alt="Us"></div>
+                <div class="photo-frame"><img src="res/IMG_20250323_191901_071.jpg" alt="Us"></div>
+            </div>
+            <button class="next-btn" onclick="nextPage(5)">My Promises to You →</button>
+        </div>
+    </section>
+
+    <section class="page" id="sec-5">
+        <div class="content">
+            <h2>My Vows</h2>
+            <div class="notes-container">
+                <div class="sticky-note">I will prioritize your peace of mind.</div>
+                <div class="sticky-note">I will be more patient and understanding.</div>
+                <div class="sticky-note">I will take care of you, always.</div>
+                <div class="sticky-note">I will be honest and transparent.</div>
+                <div class="sticky-note">I will work on myself to be better for you.</div>
+                <div class="sticky-note">I will follow your advice and support your dreams.</div>
+            </div>
+            <button class="next-btn" onclick="nextPage(6)">One Last Wish →</button>
+        </div>
+    </section>
+
+    <section class="page" id="sec-6">
+        <div class="content">
+            <h2>My Only Wish</h2>
+            <p>"To grow old with you, watching us both become the best versions of ourselves." make a bawi for all i did wrong and prove my self <br>Like we said to each other what ever challanges comes we will solve it together </p>
+            <p class="signature">Forever yours, Lopez</p>
+            <button class="next-btn" onclick="nextPage(7)">
+            Final Question →
+            </button>
+        </div>
+    </section>
+
+    <section class="page" id="sec-7">
+        <div class="content">
+            <div id="question-area">
+                <h2>Will you forgive me and let me keep showing you I can be better?</h2>
+                <div class="btn-group">
+                    <button class="yes-btn" onclick="acceptApology()">Yes</button>
+                    <button class="no-btn" id="no-button" onmouseover="moveNoButton()" onclick="showSadGif()">No</button>
+                </div>
+            </div>
+
+            <div id="sad-overlay" class="hidden">
+                <img src="res/crying-bear.gif" alt="Crying Bear">
+                <h3>Please?? 🥺</h3>
+                <button class="next-btn" onclick="retryApology()">Try Again</button>
+            </div>
+
+            <div id="final-message" class="hidden">
+                <h1 class="fade-in">Thank you for believing in me. ❤️</h1>
+                <p>I won't let you down. Happy 1 Year and 3 Months!</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

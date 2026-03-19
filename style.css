@@ -1,0 +1,229 @@
+.page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(to bottom, #ffe3ed, #ffb6c1);
+    transition: opacity 0.8s ease-in-out;
+}
+
+.page.active {
+    display: flex;
+    animation: fadeIn 1s forwards;
+}
+
+/* Floating Heart Game Styling */
+#game-container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+#heart {
+    font-size: 50px;
+    position: fixed; /* Use fixed to move freely across the whole screen */
+    cursor: pointer;
+    transition: all 0.2s ease-out; /* Smooth movement */
+    z-index: 100;
+    user-select: none;
+}
+
+/* Notepad / Promises Styling */
+.sticky-note {
+    background: #fff9c4;
+    padding: 20px;
+    margin: 15px;
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.1);
+    transform: rotate(-2deg);
+    display: inline-block;
+    max-width: 250px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Envelope Container */
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: #f08080; 
+    margin: 150px auto 50px; 
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+/* The Bottom & Sides (The "Pocket") */
+.envelope-wrapper::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    /* This creates the side and bottom triangles */
+    border-bottom: 100px solid #f08080;
+    border-left: 150px solid #ff9999;
+    border-right: 150px solid #ff9999;
+    z-index: 5; /* This stays ABOVE the letter while inside */
+}
+
+/* The Top Flap */
+.envelope-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 6; /* Topmost layer when closed */
+    border-top: 100px solid #ff9999;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    transform-origin: top;
+    transition: transform 0.5s 0.1s;
+}
+
+.envelope-wrapper.open::before {
+    transform: rotateX(180deg);
+    z-index: 0; /* Moves behind when opened */
+}
+
+/* The Letter */
+.letter-inner {
+    position: absolute;
+    bottom: 5px; /* Sits at the bottom of the envelope */
+    left: 10px;
+    width: 280px;
+    height: 180px;
+    background-color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: transform 0.8s ease-in-out, z-index 0.1s 0.4s;
+    z-index: 2; /* Sits behind the pocket initially */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    overflow: scroll;
+}
+
+/* Pull the letter out */
+.envelope-wrapper.open .letter-inner {
+    transform: translateY(-180px); 
+    z-index: 10; /* Switches to the very front after sliding up */
+}
+
+/* Heart Rain Styles */
+.heart-fall {
+    position: fixed;
+    top: -10%;
+    font-size: 24px;
+    user-select: none;
+    z-index: 999;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* Hide the next button initially */
+.hidden {
+    display: none;
+}
+
+/* Acceptance Section Styling */
+.btn-group {
+    margin-top: 30px;
+    position: relative;
+    height: 100px;
+}
+
+.yes-btn, .no-btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 0 10px;
+}
+
+.yes-btn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+.no-btn {
+    background-color: #888;
+    color: white;
+    position: absolute; /* Needed for the "jump" effect */
+}
+
+#sad-overlay img {
+    width: 250px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.next-btn {
+    background-color: #ff4d6d;
+    color: white;
+    padding: 15px 40px;
+    font-size: 12px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 0 10px;
+}
+
+#sad-overlay h3 {
+    color: #444;
+    font-size: 1.5rem;
+}
+
+/* Layout for the photo section */
+.photo-wall {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+/* Individual Photo Frame */
+.photo-frame {
+    background-color: white;
+    padding: 10px 10px 30px 10px; /* Thicker bottom for a Polaroid look */
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    max-width: 200px; /* Adjust based on your image sizes */
+}
+
+/* Subtle tilt for a more romantic/natural feel */
+.photo-frame:nth-child(odd) {
+    transform: rotate(-3deg);
+}
+
+.photo-frame:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+/* Lift effect when she hovers over a photo */
+.photo-frame:hover {
+    transform: scale(1.1) rotate(0deg);
+    z-index: 20;
+}
+
+/* Ensure images fit perfectly inside the frame */
+.photo-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+}
